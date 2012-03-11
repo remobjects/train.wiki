@@ -6,6 +6,11 @@ All scripts have an environment called "env", environments are linked to the par
 * **export(key, value)** - Sets an environment in the "root" environment so it persists in the parent script environment.
 * **ignoreErrors(function() { .. })** - Run the code in the passed function but catch and ignore any errors that happen.
 * **retry(c, function() { .. })** - Run the code in the passed function c times until it fails.
+* **async(function() { .. })** - Run code async in another thread; Returns a task that can be waited for
+* **run(scriptFN)** - Run a script (blocking)
+* **runAsync(scriptFN)** - Runs a script asynchronously; returns a task that can be waited for
+* **waitFor(tasksArray, timeout)** - Timeout is optional (infinite by default); raises any exception that was thrown in the async ones.
+* **expand(value)** - Expands $name or $(name) to the js variable; $$ becomes $.
 
 # logging functions
 * **log(messageFMT, Data)** - Same as log.message.
@@ -37,3 +42,34 @@ All scripts have an environment called "env", environments are linked to the par
 * path.getFilenameWithoutExtension(path): string
 * path.getFilenameExtension(path): string
 * path.getFoldername(path): string
+
+# http
+* http.getUrl(url)
+* http.downloadUrl(url, targetpath): string
+
+# zip
+* zip.compress(zip, inputFN, fileMask, recurse)
+* zip.list(zip): array of zipEntryData { name, size, compressedSize }
+* zip.extractFile(zip, aDestPath, entry)
+* zip.extractFiles(zip, aDestPath, entriesArray, aFlatten = false)
+
+# Delphi/MSBuild
+* delphi.build(project, options)
+** version: string;
+** platform: string;
+** aliases: string;
+** conditionalDefines: array of string;
+** destinationFolder: string;
+** dcuDestinationFolder: string;
+** includeSearchPath: string;
+** unitSearchPath:string;
+** otherParameters: string;
+* msbuild.build/clean/rebuild(project, options)
+** configuration: string
+** platform: string
+** destinationPath: string
+** extraArgs: string
+* inno.build(script, optinos)
+** destinationFolder
+** extraArgs
+** defines: array of string
