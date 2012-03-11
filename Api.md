@@ -102,3 +102,26 @@ All scripts have an environment called "env", environments are linked to the par
 ** .download(remote, local)
 ** .upload(local, remote)
 
+# Images
+* images.createISO(iso, base, mask, diskname, recursive) -- creates a new iso
+
+# Xml
+* xml.fromFile(fn):xml -- load xml from file
+* xml.fromString(data):xml -- load xml from string
+** .toFile(fn) -- save to file
+** .toString(): string - save to string
+** .xpath(query): xml -- run xpath query
+** value -- returns the string value
+
+# Ini
+* ini.fromFile(fn) : ini
+* ini.fromString(val) : ini
+* new ini(): ini
+** .toFile(fn)
+** .toString()
+** .getString(sec, key, default): string
+** .setString(sec, key, value)
+** .deleteSection(sec)
+** .deleteValue(sec, key)
+** .keysInSection(sec)
+** .sections(): array of string
