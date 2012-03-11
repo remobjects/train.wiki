@@ -7,3 +7,33 @@ All scripts have an environment called "env", environments are linked to the par
 * **ignoreErrors(function() { .. })** - Run the code in the passed function but catch and ignore any errors that happen.
 * **retry(c, function() { .. })** - Run the code in the passed function c times until it fails.
 
+# logging functions
+* **log(messageFMT, Data)** - Same as log.message.
+* **log.error(messageFMT, Data)** - Place an error message in the log. Uses .NET style message format.
+* **log.warning(messageFMT, Data)** - Place a warning message in the log. Uses .NET style message format.
+* **log.debug(messageFMT, Data)** - Place a debug message in the log. Uses .NET style message format.
+* **log.message(messageFMT, Data)** - Place a message in the log. Uses .NET style message format.
+* **log.hint(messageFMT, Data)** - Place a hint message in the log. Uses .NET style message format.
+* **error(messageFMT, Data)** - same as log.error.
+
+# file functions
+* file.copy(sourceFile, destFileOrFolder)
+* file.list(pathandmask, recurse): array of string
+* file.delete(filename)
+* file.read(filename): string
+* file.write(filename, data)
+* file.append(filename, data)
+* file.exists(filename): bool
+
+* file.list(pathandmask, recurse): array of string
+* file.exists(filename):bool
+* file.create(foldername)
+* file.delete(foldername, recurse)
+
+* path.combine(a,b,c,d,...) 
+* path.directorySeperator
+* path.resolve(relative path, optional base): path
+* path.getFilename(path): string
+* path.getFilenameWithoutExtension(path): string
+* path.getFilenameExtension(path): string
+* path.getFoldername(path): string
