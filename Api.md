@@ -73,3 +73,32 @@ All scripts have an environment called "env", environments are linked to the par
 ** destinationFolder
 ** extraArgs
 ** defines: array of string
+
+# Shell
+* shell.cd("rel or absolute path") << change the work directory. cd(env["scriptpath"]) gets you back
+* shell.cd("rel or absolute path", function() { .... }); change the path; run function and return to the original path.
+* shell.exec(path, args, options) 
+** environment: object -- override the local environment
+** timeout: Integer -- seconds
+** capture: boolean or function -- if true returns the output as a string; if a function it gets called for any output from the app.
+* shell.execAsync(path, args, options): task -- same as exec; returns task; no capture support
+* shell.system(command, maxResult=0): string -- execute through cmdspec/shell
+
+# Mail
+* mail.send(from, to, subject, body, options)
+** bcc
+** cc
+** attachments: array of 
+*** name
+*** data or filename
+
+# SSH
+* ssh.execute(host, command, user, password) -- password optional; If no password is passed one of the keys loaded through loadKey will be used.
+* ssh.loadKey(fn, password) -- load an openssh key
+* sftp.connect(host, path, username, password): sftp coonnection
+** .close -- close the connection
+** .listFiles(path): array of string -- list all files in the given path.
+** .listFolders(path): array of string -- list all folders in the given path.
+** .download(remote, local)
+** .upload(local, remote)
+
