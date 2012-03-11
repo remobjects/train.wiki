@@ -55,52 +55,52 @@ All scripts have an environment called "env", environments are linked to the par
 
 # Delphi/MSBuild
 * delphi.build(project, options)
-** version: string;
-** platform: string;
-** aliases: string;
-** conditionalDefines: array of string;
-** destinationFolder: string;
-** dcuDestinationFolder: string;
-** includeSearchPath: string;
-** unitSearchPath:string;
-** otherParameters: string;
+* * version: string;
+* * platform: string;
+* * aliases: string;
+* * conditionalDefines: array of string;
+* * destinationFolder: string;
+* * dcuDestinationFolder: string;
+* * includeSearchPath: string;
+* * unitSearchPath:string;
+* * otherParameters: string;
 * msbuild.build/clean/rebuild(project, options)
-** configuration: string
-** platform: string
-** destinationPath: string
-** extraArgs: string
+* * configuration: string
+* * platform: string
+* * destinationPath: string
+* * extraArgs: string
 * inno.build(script, optinos)
-** destinationFolder
-** extraArgs
-** defines: array of string
+* * destinationFolder
+* * extraArgs
+* * defines: array of string
 
 # Shell
 * shell.cd("rel or absolute path") << change the work directory. cd(env["scriptpath"]) gets you back
 * shell.cd("rel or absolute path", function() { .... }); change the path; run function and return to the original path.
 * shell.exec(path, args, options) 
-** environment: object -- override the local environment
-** timeout: Integer -- seconds
-** capture: boolean or function -- if true returns the output as a string; if a function it gets called for any output from the app.
+* * environment: object -- override the local environment
+* * timeout: Integer -- seconds
+* * capture: boolean or function -- if true returns the output as a string; if a function it gets called for any output from the app.
 * shell.execAsync(path, args, options): task -- same as exec; returns task; no capture support
 * shell.system(command, maxResult=0): string -- execute through cmdspec/shell
 
 # Mail
 * mail.send(from, to, subject, body, options)
-** bcc
-** cc
-** attachments: array of 
-*** name
-*** data or filename
+* * bcc
+* * cc
+* * attachments: array of 
+* * * name
+* * * data or filename
 
 # SSH
 * ssh.execute(host, command, user, password) -- password optional; If no password is passed one of the keys loaded through loadKey will be used.
 * ssh.loadKey(fn, password) -- load an openssh key
 * sftp.connect(host, path, username, password): sftp coonnection
-** .close -- close the connection
-** .listFiles(path): array of string -- list all files in the given path.
-** .listFolders(path): array of string -- list all folders in the given path.
-** .download(remote, local)
-** .upload(local, remote)
+* * .close -- close the connection
+* * .listFiles(path): array of string -- list all files in the given path.
+* * .listFolders(path): array of string -- list all folders in the given path.
+* * .download(remote, local)
+* * .upload(local, remote)
 
 # Images
 * images.createISO(iso, base, mask, diskname, recursive) -- creates a new iso
@@ -108,20 +108,20 @@ All scripts have an environment called "env", environments are linked to the par
 # Xml
 * xml.fromFile(fn):xml -- load xml from file
 * xml.fromString(data):xml -- load xml from string
-** .toFile(fn) -- save to file
-** .toString(): string - save to string
-** .xpath(query): xml -- run xpath query
-** value -- returns the string value
+* * .toFile(fn) -- save to file
+* * .toString(): string - save to string
+* * .xpath(query): xml -- run xpath query
+* * value -- returns the string value
 
 # Ini
 * ini.fromFile(fn) : ini
 * ini.fromString(val) : ini
 * new ini(): ini
-** .toFile(fn)
-** .toString()
-** .getString(sec, key, default): string
-** .setString(sec, key, value)
-** .deleteSection(sec)
-** .deleteValue(sec, key)
-** .keysInSection(sec)
-** .sections(): array of string
+* * .toFile(fn)
+* * .toString()
+* * .getString(sec, key, default): string
+* * .setString(sec, key, value)
+* * .deleteSection(sec)
+* * .deleteValue(sec, key)
+* * .keysInSection(sec)
+* * .sections(): array of string
