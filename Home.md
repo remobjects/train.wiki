@@ -2,3 +2,4 @@ RemObjects Train is an open source build engine. It uses Javascript as a laguage
 
 * [[Cmdline]] Command line arguments to the console runner.
 * [[Api]] The available apis in runner.
+* [[Compiling]] Train.
