@@ -3,6 +3,7 @@ All scripts have an environment called "env", environments are linked to the par
 # Global members
 * **wd** - Work directory
 * **env** - Environment
+* **sleep(msec)** - sleep for a given number of msec.
 * **export(key, value)** - Sets an environment in the "root" environment so it persists in the parent script environment.
 * **ignoreErrors(function() { .. })** - Run the code in the passed function but catch and ignore any errors that happen.
 * **retry(c, function() { .. })** - Run the code in the passed function c times until it fails.
@@ -120,8 +121,8 @@ All scripts have an environment called "env", environments are linked to the par
 * new ini(): ini
 * * .toFile(fn)
 * * .toString()
-* * .getString(sec, key, default): string
-* * .setString(sec, key, value)
+* * .getValue(sec, key, default): string
+* * .setValue(sec, key, value)
 * * .deleteSection(sec)
 * * .deleteValue(sec, key)
 * * .keysInSection(sec)
