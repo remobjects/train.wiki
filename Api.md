@@ -58,7 +58,7 @@ All scripts have an environment called "env", environments are linked to the par
 
 # Delphi/MSBuild
 * delphi.build(project, options)
-* * version: string;
+* * delphi: string;
 * * platform: string;
 * * aliases: string;
 * * conditionalDefines: array of string;
