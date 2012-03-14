@@ -23,7 +23,8 @@ All scripts have an environment called "env", environments are linked to the par
 * **error(messageFMT, Data)** - same as log.error.
 
 # file functions
-* file.copy(sourceFile, destFileOrFolder)
+* file.copy(sourceFileMask, destFileOrFolder)
+* file.move(sourceFileMask, destFileOrFolder)
 * file.list(pathandmask, recurse): array of string
 * file.remove(filename)
 * file.read(filename): string
@@ -31,10 +32,11 @@ All scripts have an environment called "env", environments are linked to the par
 * file.append(filename, data)
 * file.exists(filename): bool
 
-* file.list(pathandmask, recurse): array of string
-* file.exists(filename):bool
-* file.create(foldername)
-* file.remove(foldername, recurse)
+* folder.list(pathandmask, recurse): array of string
+* folder.exists(filename):bool
+* folder.create(foldername)
+* folder.move(sourcePath, destPath)
+* folder.remove(foldername, recurse)
 
 * path.combine(a,b,c,d,...) 
 * path.directorySeperator
