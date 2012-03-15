@@ -1,4 +1,4 @@
-All scripts have an environment called "env", environments are linked to the parent environment. When setting something on env it's stored on the current envirnment. Reading first checks the current one, then the parent ones until it finds one (or returns undefined). Each script has it's own work directory, stored in the global "wd" property. All file operations are relative to the work directory, when a path starts with "~/" it's resolved to the user home dir. On Windows / is replaced with \ when used.
+All scripts have an environment called "env", environments are linked to the parent environment. When setting something on env it's stored on the current envirnment. Reading first checks the current one, then the parent ones until it finds one (or returns undefined). Each script has it's own work directory, stored in the global "wd" property. All file operations are relative to the work directory, when a path starts with "~/" it's resolved to the user home dir. On Windows / is replaced with \ when used. All arguments are automatically expanded, it turns $(Test) into the local or environment value _Test_, if 'Test' is not available in the scope and environment it leaves it as-is, use $$ when you want $.
 
 # Global members
 * **wd** - Work directory
@@ -14,13 +14,13 @@ All scripts have an environment called "env", environments are linked to the par
 * **expand(value)** - Expands $name or $(name) to the js variable; $$ becomes $.
 
 # logging functions
-* **log(messageFMT, Data)** - Same as log.message.
-* **log.error(messageFMT, Data)** - Place an error message in the log. Uses .NET style message format.
-* **log.warning(messageFMT, Data)** - Place a warning message in the log. Uses .NET style message format.
-* **log.debug(messageFMT, Data)** - Place a debug message in the log. Uses .NET style message format.
-* **log.message(messageFMT, Data)** - Place a message in the log. Uses .NET style message format.
-* **log.hint(messageFMT, Data)** - Place a hint message in the log. Uses .NET style message format.
-* **error(messageFMT, Data)** - same as log.error.
+* **log(messageFMT, Data...)** - If the "Data..." arguments are missing, the message will be emitted as-is, else they'll use .net "String.Format" style formatting. Logs as a message.
+* **log.error(messageFMT, Data...)** - If the "Data..." arguments are missing, the message will be emitted as-is, else they'll use .net "String.Format" style formatting. Logs as an error.
+* **log.warning(messageFMT, Data...)** - If the "Data..." arguments are missing, the message will be emitted as-is, else they'll use .net "String.Format" style formatting. Logs as a warning.
+* **log.debug(messageFMT, Data...)** - If the "Data..." arguments are missing, the message will be emitted as-is, else they'll use .net "String.Format" style formatting. Logs as a debug message.
+* **log.message(messageFMT, Data...)** - If the "Data..." arguments are missing, the message will be emitted as-is, else they'll use .net "String.Format" style formatting. Logs as a message.
+* **log.hint(messageFMT, Data...)** - If the "Data..." arguments are missing, the message will be emitted as-is, else they'll use .net "String.Format" style formatting. Logs as a hint.
+* **error(messageFMT, Data...)** - same as log.error, but throws it.
 
 # file functions
 * file.copy(sourceFileMask, destFileOrFolder)
