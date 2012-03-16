@@ -72,6 +72,7 @@ All scripts have an environment called "env", environments are linked to the par
 * * platform: string
 * * destinationPath: string
 * * extraArgs: string
+* msbuild.updateAssemblyVersion(files, assemblyVersion, fileversion) << fileVersion defaults to assemblyversion unless given.
 * inno.build(script, optinos)
 * * destinationFolder
 * * extraArgs
