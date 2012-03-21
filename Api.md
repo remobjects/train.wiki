@@ -41,10 +41,10 @@ All scripts have an environment called "env", environments are linked to the par
 * path.combine(a,b,c,d,...) 
 * path.directorySeperator
 * path.resolve(relative path, optional base): path
-* path.getFilename(path): string
-* path.getFilenameWithoutExtension(path): string
-* path.getFilenameExtension(path): string
-* path.getFoldername(path): string
+* path.getFileName(path): string
+* path.getFileNameWithoutExtension(path): string
+* path.getFileNameExtension(path): string
+* path.getFolderName(path): string
 
 # http
 * http.getUrl(url)
@@ -90,6 +90,11 @@ All scripts have an environment called "env", environments are linked to the par
 * * destinationFolder
 * * extraArgs
 * * defines: array of string
+
+# gac (Windows only for now)
+* gac.install(fn)
+* gac.uninstall(name)
+* gac.list("contains filter"): array of string
 
 # Shell
 * shell.cd("rel or absolute path") << change the work directory. cd(env["scriptpath"]) gets you back
