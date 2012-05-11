@@ -57,6 +57,7 @@ All scripts have an environment called "env", environments are linked to the par
 * zip.extractFiles(zip, aDestPath, entriesArray, aFlatten = false)
 
 # Delphi/MSBuild
+* delphi.getBasePath(delphi) ** returns the path where Delphi is installed.
 * delphi.build(project, options)
 * * delphi: string;
 * * platform: string;
