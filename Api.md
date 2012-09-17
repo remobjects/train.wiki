@@ -107,6 +107,7 @@ All scripts have an environment called "env", environments are linked to the par
 * * capture: boolean or function -- if true returns the output as a string; if a function it gets called for any output from the app.
 * shell.execAsync(path, args, options): task -- same as exec; returns task; no capture support
 * shell.system(command, workDir): string -- execute through cmdspec/shell
+* shell.kill(task) -- Kill a process task.
 
 # Mail
 * mail.send(from, to, subject, body, options)
