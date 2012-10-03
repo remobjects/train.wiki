@@ -39,7 +39,7 @@ All scripts have an environment called "env", environments are linked to the par
 * folder.remove(foldername, recurse)
 
 * path.combine(a,b,c,d,...) 
-* path.directorySeperator
+* path.directorySeparator
 * path.resolve(relative path, optional base): path
 * path.getFileName(path): string
 * path.getFileNameWithoutExtension(path): string
