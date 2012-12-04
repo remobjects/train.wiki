@@ -67,7 +67,20 @@ All scripts have an environment called "env", environments are linked to the par
 * * dcuDestinationFolder: string;
 * * includeSearchPath: string;
 * * unitSearchPath:string;
+* * namespaces: string
 * * otherParameters: string;
+* * updateIcon: string
+* * updateVersionInfo: {
+* * * isDll: Boolean;
+* * * version: String;
+* * * fileVersion: String;
+* * * company: String;
+* * * description: String;
+* * * legalCopyright: String;
+* * * legalTrademarks: String;
+* * * productName: String;
+* * * title: String;
+* }
 * msbuild.build/clean/rebuild/custom(project, options) // Custom doesn't pass any target 
 * * configuration: string
 * * platform: string
