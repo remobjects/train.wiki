@@ -52,7 +52,7 @@ All scripts have an environment called "env", environments are linked to the par
 
 # zip
 * zip.compress(zip, inputFN, fileMask, recurse)
-** zip.compress("c:/output/my.zip", "c:/input", "file1.ext;file2.ext", false);
+* * zip.compress("c:/output/my.zip", "c:/input", "file1.ext;file2.ext", false);
 * zip.list(zip): array of zipEntryData { name, size, compressedSize }
 * zip.extractFile(zip, aDestPath, entry)
 * zip.extractFiles(zip, aDestPath, entriesArray, aFlatten = false)
