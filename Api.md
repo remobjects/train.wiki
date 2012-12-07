@@ -85,7 +85,7 @@ All scripts have an environment called "env", environments are linked to the par
 * msbuild.build/clean/rebuild/custom(project, options) // Custom doesn't pass any target 
 * * configuration: string
 * * platform: string
-* * destinationPath: string
+* * destinationFolder: string
 * * namespaces: string
 * * extraArgs: string
 * * updateIcon: string
