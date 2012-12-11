@@ -101,6 +101,8 @@ All scripts have an environment called "env", environments are linked to the par
 * * * title: String;
 * }
 * msbuild.updateAssemblyVersion(files, assemblyVersion, fileversion) << fileVersion defaults to assemblyversion unless given.
+<pre><code>msbuild.updateAssemblyVersion("AssemblyInfo.cs", MyVersion);
+msbuild.updateAssemblyVersion("AssemblyInfo.pas", MyVersion);</code></pre>
 * inno.build(script, optinos)
 * * destinationFolder
 * * extraArgs
