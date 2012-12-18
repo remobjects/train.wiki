@@ -51,8 +51,9 @@ All scripts have an environment called "env", environments are linked to the par
 * http.downloadUrl(url, targetpath): string
 
 # zip
-* zip.compress(zip, inputFN, fileMask, recurse)
+* zip.compress(zip, inputFN, fileMask, recurse, aPassword)
 <pre><code>zip.compress("c:/output/my.zip", "c:/input", "file1.ext;file2.ext", false);</code></pre>
+<pre><code>zip.compress("c:/output/my.zip", "c:/input", "file1.ext;file2.ext", false, "my pass");</code></pre>
 * zip.list(zip): array of zipEntryData { name, size, compressedSize }
 * zip.extractFile(zip, aDestPath, entry)
 * zip.extractFiles(zip, aDestPath, entriesArray, aFlatten = false)
