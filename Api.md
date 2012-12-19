@@ -30,8 +30,7 @@ All scripts have an environment called "env", environments are linked to the par
 * file.read(filename): string
 * file.write(filename, data)
 * file.append(filename, data)
-* file.exists(filename): bool
-
+* file.exists(filename): bool </br>
 * folder.list(pathandmask, recurse): array of string
 * folder.exists(filename):bool
 * folder.create(foldername)
