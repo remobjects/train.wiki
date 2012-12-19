@@ -30,13 +30,14 @@ All scripts have an environment called "env", environments are linked to the par
 * file.read(filename): string
 * file.write(filename, data)
 * file.append(filename, data)
-* file.exists(filename): bool </br>
+* file.exists(filename): bool
+* ---------------------------------
 * folder.list(pathandmask, recurse): array of string
 * folder.exists(filename):bool
 * folder.create(foldername)
 * folder.move(sourcePath, destPath)
 * folder.remove(foldername, recurse)
-
+* ---------------------------------
 * path.combine(a,b,c,d,...) 
 * path.directorySeparator
 * path.resolve(relative path, optional base): path
