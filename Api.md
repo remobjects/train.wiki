@@ -73,6 +73,8 @@ All scripts have an environment called "env", environments are linked to the par
 * * otherParameters: string;
 * * updateIcon: string
 * * updateVersionInfo: {
+* * * codePage: UInt16;
+* * * resLang: UInt16;
 * * * isDll: Boolean;
 * * * version: String;
 * * * fileVersion: String;
@@ -82,6 +84,7 @@ All scripts have an environment called "env", environments are linked to the par
 * * * legalTrademarks: String;
 * * * productName: String;
 * * * title: String;
+* * * extraFields: EcmaScriptObject;
 * }
 * msbuild.build/clean/rebuild/custom(project, options) // Custom doesn't pass any target 
 * * configuration: string
