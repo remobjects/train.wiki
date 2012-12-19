@@ -88,6 +88,7 @@ All scripts have an environment called "env", environments are linked to the par
 * * platform: string
 * * destinationFolder: string
 * * extraArgs: string
+* * toolsVersion: string  << accepted values "2","2.0","3.5","4","4.0"
 * }
 * msbuild.updateAssemblyVersion(files, assemblyVersion, fileversion) << fileVersion defaults to assemblyversion unless given.
 <pre><code>msbuild.updateAssemblyVersion("AssemblyInfo.cs", MyVersion);
