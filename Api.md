@@ -61,45 +61,51 @@ All scripts have an environment called "env", environments are linked to the par
 # Delphi/MSBuild
 * delphi.getBasePath(delphi) ** returns the path where Delphi is installed.
 * delphi.build(project, options)
-* * delphi: string;
-* * platform: string;
-* * aliases: string;
-* * conditionalDefines: array of string;
-* * destinationFolder: string;
-* * dcuDestinationFolder: string;
-* * includeSearchPath: string;
-* * unitSearchPath:string;
-* * namespaces: string
-* * otherParameters: string;
-* * updateIcon: string
-* * updateVersionInfo: {
-* * * codePage: UInt16;
-* * * resLang: UInt16;
-* * * isDll: Boolean;
-* * * version: String;
-* * * fileVersion: String;
-* * * company: String;
-* * * description: String;
-* * * legalCopyright: String;
-* * * legalTrademarks: String;
-* * * productName: String;
-* * * title: String;
-* * * extraFields: EcmaScriptObject;
-* }
+<pre><code>options: {
+&nbsp;  delphi: string;
+&nbsp;  platform: string;
+&nbsp;  aliases: string;
+&nbsp;  conditionalDefines: array of string;
+&nbsp;  destinationFolder: string;
+&nbsp;  dcuDestinationFolder: string;
+&nbsp;  includeSearchPath: string;
+&nbsp;  unitSearchPath:string;
+&nbsp;  namespaces: string
+&nbsp;  otherParameters: string;
+&nbsp;  updateIcon: string
+&nbsp;  updateVersionInfo: {
+&nbsp;    codePage: UInt16;
+&nbsp;    resLang: UInt16;
+&nbsp;    isDll: Boolean;
+&nbsp;    version: String;
+&nbsp;    fileVersion: String;
+&nbsp;    company: String;
+&nbsp;    description: String;
+&nbsp;    legalCopyright: String;
+&nbsp;    legalTrademarks: String;
+&nbsp;    productName: String;
+&nbsp;    title: String;
+&nbsp;    extraFields: EcmaScriptObject;
+&nbsp;    }
+}</code></pre>
 * msbuild.build/clean/rebuild/custom(project, options) // Custom doesn't pass any target 
-* * configuration: string
-* * platform: string
-* * destinationFolder: string
-* * extraArgs: string
-* * toolsVersion: string  << accepted values "2","2.0","3.5","4","4.0"
-* }
+<pre><code>options:{
+&nbsp;    configuration: string
+&nbsp;    platform: string
+&nbsp;    destinationFolder: string
+&nbsp;    extraArgs: string
+&nbsp;    toolsVersion: string  << accepted values "2","2.0","3.5","4","4.0"
+}  
+</code></pre>
 * msbuild.updateAssemblyVersion(files, assemblyVersion, fileversion) << fileVersion defaults to assemblyversion unless given.
 <pre><code>msbuild.updateAssemblyVersion("AssemblyInfo.cs", MyVersion);
 msbuild.updateAssemblyVersion("AssemblyInfo.pas", MyVersion);</code></pre>
 * inno.build(script, optinos)
-* * destinationFolder
-* * extraArgs
-* * defines: array of string
+<pre><code>options: {
+&nbsp;    destinationFolder
+&nbsp;    extraArgs
+&nbsp;    defines: array of string
+}</code></pre>
 
 # gac (Windows only for now)
 * gac.install(fn)
@@ -110,21 +116,25 @@ msbuild.updateAssemblyVersion("AssemblyInfo.pas", MyVersion);</code></pre>
 * shell.cd("rel or absolute path") << change the work directory. cd(env["scriptpath"]) gets you back
 * shell.cd("rel or absolute path", function() { .... }); change the path; run function and return to the original path.
 * shell.exec(path, args, options) 
-* * environment: object -- override the local environment
-* * timeout: Integer -- seconds
-* * workdir: String -- Work dir (null = none)
-* * capture: boolean or function -- if true returns the output as a string; if a function it gets called for any output from the app.
+<pre><code>options:{
+&nbsp;  environment: object -- override the local environment
+&nbsp;  timeout: Integer -- seconds
+&nbsp;  workdir: String -- Work dir (null = none)
+&nbsp;  capture: boolean or function -- if true returns the output as a string; if a function it gets called for any output from the app.
+}</code></pre>
 * shell.execAsync(path, args, options): task -- same as exec; returns task; no capture support
 * shell.system(command, workDir): string -- execute through cmdspec/shell
 * shell.kill(task) -- Kill a process task.
 
 # Mail
 * mail.send(from, to, subject, body, options)
-* * bcc
-* * cc
-* * attachments: array of 
-* * * name
-* * * data or filename
+<pre><code>options:{
+&nbsp; bcc
+&nbsp; cc
+&nbsp; attachments: array of 
+&nbsp;   name
+&nbsp;   data or filename
+}</code></pre>
 
 # SSH
 * ssh.execute(host, command, user, password) -- password optional; If no password is passed one of the keys loaded through loadKey will be used.
