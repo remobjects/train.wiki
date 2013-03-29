@@ -62,6 +62,7 @@ All scripts have an environment called "env", environments are linked to the par
 * delphi.getBasePath(delphi) ** returns the path where Delphi is installed.
 * delphi.build(project, options)
 <pre><code>options: {
+&nbsp;  dcc: string; // overrides any version
 &nbsp;  delphi: string;
 &nbsp;  platform: string;
 &nbsp;  aliases: string;
