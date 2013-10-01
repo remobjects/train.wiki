@@ -8,7 +8,7 @@
 
 ## Compiling with Visual Studio
 
-Compile in Visual Studio by opening **RemObjects.Train.sln** and building it. The resulting output files are in **Train\Train\bin\Debug**.  The compiled binary is **Train.exe**
+Compile in Visual Studio by opening **..\RemObjects.Train.sln** and building it. The resulting output files are in **..\Train\bin\Debug**.  The compiled binary is **Train.exe**
 
 ## Compiling at the Command Line
 
