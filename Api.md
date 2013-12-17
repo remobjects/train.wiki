@@ -119,7 +119,7 @@ msbuild.updateAssemblyVersion("AssemblyInfo.pas", MyVersion);</code></pre>
 * shell.exec(path, args, options) 
 <pre><code>options:{
 &nbsp;  environment: object -- override the local environment
-&nbsp;  timeout: Integer -- seconds
+&nbsp;  timeout: Integer -- seconds; Negative timeout means don't wait at all
 &nbsp;  workdir: String -- Work dir (null = none)
 &nbsp;  capture: boolean or function -- if true returns the output as a string; if a function it gets called for any output from the app.
 }</code></pre>
