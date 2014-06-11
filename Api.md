@@ -23,8 +23,9 @@ All scripts have an environment called "env", environments are linked to the par
 * **error(messageFMT, Data...)** - same as log.error, but throws it.
 
 # file functions
-* file.copy(sourceFileMask, destFileOrFolder)
-* file.move(sourceFileMask, destFileOrFolder)
+* file.setAttributes(fileName, fileFlagsOptions)
+* file.copy(sourceFileMask, destFileOrFolder, recurse)
+* file.move(sourceFileMask, destFileOrFolder, delete)
 * file.list(pathandmask, recurse): array of string
 * file.remove(filename)
 * file.read(filename): string
@@ -37,6 +38,7 @@ All scripts have an environment called "env", environments are linked to the par
 * folder.create(foldername)
 * folder.move(sourcePath, destPath)
 * folder.remove(foldername, recurse)
+* folder.setAttributes(folderName, recurse,  fileFlagsOptions)
 * ---------------------------------
 * path.combine(a,b,c,d,...) 
 * path.directorySeparator
