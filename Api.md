@@ -24,7 +24,7 @@ All scripts have an environment called "env", environments are linked to the par
 
 # file functions
 * file.setAttributes(fileName, fileFlagsOptions)
-* file.copy(sourceFileMask, destFileOrFolder, recurse)
+* file.copy(sourceFileMask, destFileOrFolder, recurse = false, overwrite = true)
 * file.move(sourceFileMask, destFileOrFolder, delete)
 * file.list(pathandmask, recurse): array of string
 * file.remove(filename)
